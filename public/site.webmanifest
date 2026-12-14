@@ -1,0 +1,23 @@
+{
+  "name": "Hiwa – Manpower Solutions",
+  "short_name": "Hiwa",
+  "description": "Trained event manpower solutions in Vengara, Malappuram, Kerala. Trust the service, no tension.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#429991",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

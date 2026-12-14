@@ -1,137 +1,261 @@
 import { useState } from "react";
-import { Phone, Mail, MapPin, Send } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, CheckCircle2 } from "lucide-react";
+import PageSEO from "@/components/PageSEO";
 import AnimatedSection from "@/components/AnimatedSection";
+import { siteConfig } from "@/data/site";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", phone: "", date: "", location: "", message: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
 
-    const endpoint = "https://hiwa-user-management-backend.onrender.com/api/v1/enquires";
-    const alternateEndpoint = "https://hiwa-user-management-backend.onrender.com/api/v1/enquires";
-
-    const submitTo = async (url: string) => {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      const body = await res.text();
-      if (!res.ok) {
-        const detail = body ? `: ${body}` : "";
-        throw new Error(`API error ${res.status}${detail}`);
-      }
-
-      return body;
-    };
-
-    try {
-      try {
-        await submitTo(endpoint);
-      } catch (error: any) {
-        if (error.message.includes("404")) {
-          await submitTo(alternateEndpoint);
-        } else {
-          throw error;
-        }
-      }
-
-      alert("Thank you! Your enquiry is submitted. We'll get back to you within 24 hours.");
-      setForm({ name: "", phone: "", date: "", location: "", message: "" });
-    } catch (error) {
-      console.error("Contact form submit failed:", error);
-      alert(`There was a problem sending your message: ${error instanceof Error ? error.message : "Unknown error"}`);
+    if (!form.name.trim() || !form.phone.trim() || !form.date || !form.location.trim() || !form.message.trim()) {
+      setStatus({ type: "error", text: "Please fill in all required fields before sending." });
+      return;
     }
+
+    setSubmitting(true);
+    setStatus(null);
+
+    const message = [
+      "Hello Hiwa Events Manpower Solution Team,",
+      "",
+      "I would like to enquire about your event manpower and hospitality services.",
+      "",
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `Event Date: ${form.date}`,
+      `Venue / Town: ${form.location}`,
+      "",
+      "Requirements:",
+      form.message,
+      "",
+      "Please contact me regarding my enquiry.",
+      "",
+      "Thank you!",
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    setStatus({
+      type: "success",
+      text: "Opening WhatsApp with your enquiry details. Send the message to reach our coordination team.",
+    });
+    setForm({ name: "", phone: "", date: "", location: "", message: "" });
+    setSubmitting(false);
   };
 
   return (
-    <div className="pt-24">
+    <div className="pt-28 sm:pt-32 bg-background">
+      <PageSEO
+        title="Contact Us | Hiwa – Manpower Solutions"
+        description="Request event manpower or get a quote from Hiwa Events Manpower Solution in Vengara, Malappuram, Kerala. Call +91 81297 94377 or message on WhatsApp."
+      />
+
       <section className="section-padding">
-        <div className="container mx-auto">
+        <div className="container mx-auto max-w-6xl">
           <AnimatedSection>
-            <div className="text-center mb-12">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 mb-4">
-                Get in Touch
-              </span>
-              <h1 className="font-display text-3xl md:text-5xl font-bold mb-4">
-                Let's <span className="text-primary">Connect</span>
+            <div className="text-center mb-10">
+              <span className="eyebrow-label mb-3">Get in Touch</span>
+              <h1 className="font-display font-medium text-ink-900 mb-4">
+                Let&apos;s <span className="text-teal-600">Connect</span>
               </h1>
-              <p className="text-muted-foreground max-w-xl mx-auto">
-                Ready to elevate your next event? Contact us for a personalized staffing solution.
+              <p className="text-ink-700 max-w-xl mx-auto text-base">
+                Ready to plan your event with zero tension? Reach out via WhatsApp, phone, or the
+                enquiry form below.
               </p>
             </div>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-5xl mx-auto">
-            {/* Contact Info */}
-            <AnimatedSection delay={0.1} className="lg:col-span-2 space-y-4">
-              {[
-                { icon: Phone, label: "Phone", value: "+91 81297 94377" },
-                { icon: Mail, label: "Email", value: "hiwaevents1@gmail.com" },
-                { icon: MapPin, label: "Location", value: "Vengara, Kerala, India" },
-              ].map((item) => (
-                <div key={item.label} className="glass p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <item.icon size={18} className="text-primary" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            <AnimatedSection delay={0.06} className="lg:col-span-5">
+              <div className="flex flex-col gap-4 h-full">
+                <span className="text-xs text-ink-500 uppercase tracking-wider font-semibold">
+                  Contact Information
+                </span>
+
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="surface-card p-5 flex items-center gap-4 hover:border-teal-400 transition-colors min-h-[72px]"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center flex-shrink-0">
+                    <Phone size={18} className="text-teal-600" />
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{item.label}</p>
-                    <p className="text-foreground font-medium">{item.value}</p>
+                    <p className="text-xs text-ink-500 uppercase tracking-wider font-semibold">Phone</p>
+                    <p className="text-ink-900 font-semibold text-base">{siteConfig.contact.phoneDisplay}</p>
+                  </div>
+                </a>
+
+                <a
+                  href={siteConfig.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="surface-card p-5 flex items-center gap-4 hover:border-whatsapp-deep transition-colors min-h-[72px]"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center flex-shrink-0">
+                    <MessageCircle size={18} className="text-whatsapp-deep" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-ink-500 uppercase tracking-wider font-semibold">WhatsApp</p>
+                    <p className="text-ink-900 font-semibold text-base">Instant Event Enquiry</p>
+                  </div>
+                </a>
+
+                <a
+                  href={siteConfig.contact.emailHref}
+                  className="surface-card p-5 flex items-center gap-4 hover:border-teal-400 transition-colors min-h-[72px]"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center flex-shrink-0">
+                    <Mail size={18} className="text-teal-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-ink-500 uppercase tracking-wider font-semibold">Email</p>
+                    <p className="text-ink-900 font-semibold text-base break-all">{siteConfig.contact.email}</p>
+                  </div>
+                </a>
+
+                <div className="surface-card p-5 flex items-center gap-4 min-h-[72px]">
+                  <div className="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center flex-shrink-0">
+                    <MapPin size={18} className="text-teal-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-ink-500 uppercase tracking-wider font-semibold">Location</p>
+                    <p className="text-ink-900 font-semibold text-base">{siteConfig.contact.location}</p>
                   </div>
                 </div>
-              ))}
 
-              {/* Map */}
-              <div className="glass aspect-[4/3] overflow-hidden rounded-xl">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4787.696966217697!2d75.95901532122025!3d11.048586020714513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTHCsDAyJzUzLjYiTiA3NcKwNTcnNDIuNyJF!5e0!3m2!1sen!2sin!4v1774695777395!5m2!1sen!2sin"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Hiwa Manpower Solutions Location"
-                ></iframe>
+                <div className="surface-card overflow-hidden rounded-2xl flex-1 min-h-[220px]">
+                  <iframe
+                    src={siteConfig.contact.mapEmbedUrl}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0, display: "block" }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Hiwa Manpower Solutions — Vengara, Malappuram"
+                  />
+                </div>
               </div>
             </AnimatedSection>
 
-            {/* Form */}
-            <AnimatedSection delay={0.2} className="lg:col-span-3">
-              <form onSubmit={handleSubmit} className="glass p-8 space-y-5">
-                <h3 className="font-display text-xl font-semibold mb-2">Request Manpower</h3>
-                <input
-                  type="text" placeholder="Full Name" required
-                  value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
-                />
-                <input
-                  type="tel" placeholder="Phone Number" required
-                  value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
-                />
-                <input
-                  type="date" required
-                  value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
-                />
-                <input
-                  type="text" placeholder="Location" required
-                  value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
-                />
-                <textarea
-                  placeholder="Message" rows={5} required
-                  value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm resize-none"
-                />
+            <AnimatedSection delay={0.12} className="lg:col-span-7">
+              <form onSubmit={handleSubmit} className="surface-card p-6 sm:p-8 h-full flex flex-col gap-5">
+                <div>
+                  <h2 className="font-display text-2xl font-semibold text-ink-900 mb-1.5">
+                    Request Manpower
+                  </h2>
+                  <p className="text-base text-ink-700">
+                    Share your event date and venue—we will reply with a tailored crew plan.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-ink-700 mb-1.5">
+                      Full Name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      placeholder="Your name"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-surface-soft border border-line text-ink-900 placeholder:text-ink-500 text-base"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-phone" className="block text-sm font-medium text-ink-700 mb-1.5">
+                      Phone / WhatsApp *
+                    </label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      placeholder="+91 ..."
+                      required
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-surface-soft border border-line text-ink-900 placeholder:text-ink-500 text-base"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="contact-date" className="block text-sm font-medium text-ink-700 mb-1.5">
+                      Event Date *
+                    </label>
+                    <input
+                      id="contact-date"
+                      type="date"
+                      required
+                      value={form.date}
+                      onChange={(e) => setForm({ ...form, date: e.target.value })}
+                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-surface-soft border border-line text-ink-900 text-base"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-location" className="block text-sm font-medium text-ink-700 mb-1.5">
+                      Venue / Town *
+                    </label>
+                    <input
+                      id="contact-location"
+                      type="text"
+                      placeholder="e.g. Vengara, Malappuram"
+                      required
+                      value={form.location}
+                      onChange={(e) => setForm({ ...form, location: e.target.value })}
+                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-surface-soft border border-line text-ink-900 placeholder:text-ink-500 text-base"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex-1 flex flex-col min-h-[120px]">
+                  <label htmlFor="contact-message" className="block text-sm font-medium text-ink-700 mb-1.5">
+                    Event Details *
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    placeholder="Guest count, type of event (wedding, corporate, reception), and required roles..."
+                    required
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="w-full flex-1 min-h-[120px] px-4 py-3 rounded-xl bg-surface-soft border border-line text-ink-900 placeholder:text-ink-500 text-base resize-none"
+                  />
+                </div>
+
+                {status && (
+                  <div
+                    role="status"
+                    className={`p-4 rounded-xl border text-base flex items-start gap-2.5 ${
+                      status.type === "success"
+                        ? "bg-teal-50 border-teal-300 text-ink-900"
+                        : "bg-surface-soft border-line text-ink-900"
+                    }`}
+                  >
+                    {status.type === "success" && (
+                      <CheckCircle2 size={18} className="text-teal-600 flex-shrink-0 mt-0.5" />
+                    )}
+                    <span>{status.text}</span>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all hover:shadow-lg hover:shadow-primary/20 flex items-center justify-center gap-2"
+                  disabled={submitting}
+                  className="btn-primary w-full"
                 >
-                  <Send size={16} /> Request Manpower
+                  <MessageCircle size={17} />
+                  <span>{submitting ? "Opening WhatsApp..." : "Send via WhatsApp"}</span>
                 </button>
               </form>
             </AnimatedSection>
