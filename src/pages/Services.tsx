@@ -1,78 +1,149 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { UtensilsCrossed, UserCheck, Sparkles, Crown, HardHat, ClipboardCheck, Wrench } from "lucide-react";
+import {
+  UtensilsCrossed,
+  UserCheck,
+  Sparkles,
+  Crown,
+  Compass,
+  Users,
+  ArrowRight,
+  MessageCircle,
+} from "lucide-react";
+import PageSEO from "@/components/PageSEO";
 import AnimatedSection from "@/components/AnimatedSection";
-import RequestStaffModal from "@/components/RequestStaffModal";
+import { useRequestStaff } from "@/context/RequestStaffContext";
+import { detailedServicesData, homeServicePillars } from "@/data/services";
+import { siteConfig } from "@/data/site";
 
-const services = [
-  { icon: UtensilsCrossed, name: "Catering Staff", desc: "Professional servers, helpers, and catering crew for seamless food & beverage service at any scale.", category: "service" },
-  { icon: UserCheck, name: "Hosts & Hostesses", desc: "Elegant and well-trained hosts and hostesses for guest reception, registration, and front-of-house duties.", category: "hospitality" },
-  { icon: Sparkles, name: "Hosting Boys & Girls", desc: "Energetic and presentable brand ambassadors for promotions, activations, and guest engagement.", category: "hospitality" },
-]
+const iconMap = {
+  utensils: UtensilsCrossed,
+  "user-check": UserCheck,
+  sparkles: Sparkles,
+  crown: Crown,
+  compass: Compass,
+  users: Users,
+};
 
 const Services = () => {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState("");
-
-  const openModal = (serviceName: string) => {
-    setSelectedService(serviceName);
-    setModalOpen(true);
-  };
+  const { openModal } = useRequestStaff();
 
   return (
-    <div className="pt-24">
+    <div className="pt-28 sm:pt-32 bg-background">
+      <PageSEO
+        title="Services | Hiwa – Manpower Solutions"
+        description="Catering staff, hosts and hostesses, event captains, and floor coordination for weddings, corporate galas, and gatherings across Kerala."
+      />
+
       {/* Header */}
-      <section className="section-padding pb-12">
-        <div className="container mx-auto text-center">
+      <section className="section-padding pb-10">
+        <div className="container mx-auto max-w-4xl text-center">
           <AnimatedSection>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 mb-4">
-              What We Offer
-            </span>
-            <h1 className="font-display text-3xl md:text-5xl font-bold mb-4">
-              Our <span className="text-primary">Services</span>
+            <span className="eyebrow-label mb-3">What We Offer</span>
+            <h1 className="font-display font-medium text-ink-900 mb-4">
+              Our <span className="text-teal-600">Services</span>
             </h1>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              Comprehensive event staffing solutions tailored to your needs. Every professional is trained, vetted, and ready to deliver excellence.
+            <p className="text-ink-700 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
+              Trained, uniformed event manpower from Vengara, Malappuram—built around smooth dining
+              service, attentive hosting, and calm floor coordination.
             </p>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* Service Cards */}
+      {/* Detailed Role Cards */}
       <section className="section-padding pt-0">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, i) => (
-              <AnimatedSection key={service.name} delay={i * 0.08}>
-                <motion.div
-                  whileHover={{ scale: 1.03, y: -5 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                  className="glass p-8 h-full flex flex-col group cursor-pointer relative overflow-hidden"
-                >
-                  {/* Glow effect on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {detailedServicesData.map((service, i) => {
+              const Icon = iconMap[service.iconName];
+              return (
+                <AnimatedSection key={service.id} delay={i * 0.05}>
+                  <div className="surface-card p-6 sm:p-7 h-full flex flex-col justify-between hover:border-teal-400 transition-colors">
+                    <div>
+                      <div className="flex items-start justify-between gap-3 mb-5">
+                        <div className="w-12 h-12 rounded-xl bg-teal-50 border border-teal-200 text-teal-600 flex items-center justify-center">
+                          <Icon size={24} strokeWidth={1.5} />
+                        </div>
+                        <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-teal-50 text-teal-700">
+                          {service.category}
+                        </span>
+                      </div>
 
-                  <div className="relative z-10">
-                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 group-hover:shadow-lg group-hover:shadow-primary/10 transition-all duration-300">
-                      <service.icon size={26} className="text-primary" />
+                      <h2 className="font-display text-[22px] font-semibold text-ink-900 mb-2">
+                        {service.name}
+                      </h2>
+                      <p className="text-base text-ink-700 leading-relaxed mb-4">
+                        {service.desc}
+                      </p>
+                      <p className="text-sm text-ink-500 mb-5">
+                        <span className="text-teal-700 font-semibold">Ideal for:</span>{" "}
+                        {service.idealFor}
+                      </p>
                     </div>
-                    <h3 className="font-display text-xl font-semibold mb-3">{service.name}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{service.desc}</p>
+
                     <button
+                      type="button"
                       onClick={() => openModal(service.name)}
-                      className="w-full py-3 rounded-lg border border-primary/30 text-primary text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                      className="btn-secondary w-full"
                     >
-                      Request Staff
+                      <span>Request Staff</span>
+                      <ArrowRight size={16} />
                     </button>
                   </div>
-                </motion.div>
-              </AnimatedSection>
-            ))}
+                </AnimatedSection>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <RequestStaffModal open={modalOpen} onClose={() => setModalOpen(false)} service={selectedService} />
+      {/* Execution Pillars */}
+      <section className="section-padding bg-surface-soft border-t border-line">
+        <div className="container mx-auto max-w-6xl">
+          <AnimatedSection>
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <h2 className="font-display font-medium text-ink-900 mb-3">
+                How We Execute Every Gathering
+              </h2>
+              <p className="text-ink-700 text-base">
+                Structured preparation and captain-led oversight before your guests arrive.
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+            {homeServicePillars.map((pillar, i) => (
+              <AnimatedSection key={pillar.id} delay={i * 0.05}>
+                <div className="surface-card p-6 sm:p-7 h-full hover:border-teal-400 transition-colors">
+                  <h3 className="font-display text-xl font-semibold text-ink-900 mb-2">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-base text-ink-700 leading-relaxed">{pillar.summary}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+
+          <div className="flex flex-col sm:flex-row justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => openModal("Full Event Manpower Package")}
+              className="btn-primary"
+            >
+              <span>Request Custom Team</span>
+              <ArrowRight size={17} />
+            </button>
+            <a
+              href={siteConfig.contact.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <MessageCircle size={18} className="text-whatsapp-deep" />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
