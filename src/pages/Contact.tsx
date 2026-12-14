@@ -57,7 +57,7 @@ const Contact = () => {
         description="Request event manpower or get a quote from Hiwa Events Manpower Solution in Vengara, Malappuram, Kerala. Call +91 81297 94377 or message on WhatsApp."
       />
 
-      <section className="section-padding">
+      <section className="section-padding pt-6">
         <div className="container mx-auto max-w-6xl">
           <AnimatedSection>
             <div className="text-center mb-10">

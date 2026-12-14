@@ -16,6 +16,8 @@ const About = () => (
       description="Founded 5 years ago by Mohammed Shafeeque in Vengara, Malappuram, Hiwa Events Manpower Solution delivers dependable event staffing across Kerala."
     />
 
+    <FounderProfile isFirstSection />
+
     {/* Hero */}
     <section className="section-padding pb-10">
       <div className="container mx-auto max-w-6xl">
@@ -94,7 +96,6 @@ const About = () => (
       </div>
     </section>
 
-    <FounderProfile />
     <AboutStandards />
     <StatsSection />
     <AboutClosingCta />

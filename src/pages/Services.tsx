@@ -34,7 +34,7 @@ const Services = () => {
       />
 
       {/* Header */}
-      <section className="section-padding pb-10">
+      <section className="section-padding pt-6 pb-10">
         <div className="container mx-auto max-w-4xl text-center">
           <AnimatedSection>
             <span className="eyebrow-label mb-3">What We Offer</span>
