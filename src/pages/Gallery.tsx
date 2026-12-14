@@ -23,7 +23,7 @@ const Gallery = () => {
         description="Explore weddings, corporate galas, exhibitions, and on-floor crew highlights by Hiwa Events Manpower Solution in Kerala."
       />
 
-      <section className="section-padding pb-6">
+      <section className="section-padding pt-6 pb-6">
         <div className="container mx-auto max-w-5xl text-center">
           <AnimatedSection>
             <span className="eyebrow-label mb-3">Portfolio</span>

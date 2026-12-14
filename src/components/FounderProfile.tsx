@@ -2,10 +2,18 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { siteConfig } from "@/data/site";
 import founderPhoto from "@/assets/founder.jpg";
 
-const FounderProfile = () => (
+interface FounderProfileProps {
+  isFirstSection?: boolean;
+}
+
+const FounderProfile = ({ isFirstSection = false }: FounderProfileProps) => (
   <section
     id="founder"
-    className="section-padding bg-background border-y border-line scroll-mt-24"
+    className={
+      isFirstSection
+        ? "pt-6 pb-14 md:pb-24 px-4 sm:px-6 lg:px-8 bg-background border-b border-line scroll-mt-24"
+        : "section-padding bg-background border-y border-line scroll-mt-24"
+    }
     aria-labelledby="founder-heading"
   >
     <div className="container mx-auto max-w-6xl">

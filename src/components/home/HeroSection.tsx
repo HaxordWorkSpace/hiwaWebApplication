@@ -6,7 +6,7 @@ import SplitHeadline from "@/components/SplitHeadline";
 import { useRequestStaff } from "@/context/RequestStaffContext";
 import { siteConfig } from "@/data/site";
 import { homeCopy } from "@/data/homeCopy";
-import { HERO_POSTER_SRC, HERO_VIDEO_SRC } from "@/data/media";
+import { HERO_VIDEO_SRC } from "@/data/media";
 import { LUXURY_EASE } from "@/lib/motion";
 
 const HeroSection = () => {
@@ -52,7 +52,7 @@ const HeroSection = () => {
       ([entry]) => {
         if (!video) return;
         if (entry.isIntersecting) {
-          void video.play().catch(() => {});
+          void video.play().catch(() => { });
         } else {
           video.pause();
         }
@@ -69,18 +69,8 @@ const HeroSection = () => {
       ref={sectionRef}
       className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden pt-24 bg-teal-950"
     >
-      {/* Full-Bleed Poster + Background Video with teal-950 Scrims */}
+      {/* Full-Bleed Background Video with teal-950 Scrims */}
       <div aria-hidden="true" className="absolute inset-0 bg-teal-950">
-        <img
-          src={HERO_POSTER_SRC}
-          alt=""
-          width={1280}
-          height={698}
-          loading="eager"
-          decoding="async"
-          className="w-full h-full object-cover object-center"
-        />
-
         {shouldShowVideo && (
           <video
             ref={videoRef}
@@ -89,12 +79,10 @@ const HeroSection = () => {
             loop
             playsInline
             preload="metadata"
-            poster={HERO_POSTER_SRC}
             onCanPlay={() => setVideoReady(true)}
             onError={() => setVideoError(true)}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
-              videoReady ? "opacity-100" : "opacity-0"
-            }`}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${videoReady ? "opacity-100" : "opacity-0"
+              }`}
           >
             <source src={HERO_VIDEO_SRC} type="video/mp4" />
           </video>
@@ -110,16 +98,6 @@ const HeroSection = () => {
       {/* Main Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex-1 flex items-center py-8 sm:py-12">
         <div className="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left">
-          <motion.div
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: LUXURY_EASE }}
-            className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-teal-950/70 border border-teal-300/35 backdrop-blur-md mb-5"
-          >
-            <span className="text-xs sm:text-sm font-medium text-teal-200 tracking-wide">
-              {homeCopy.hero.badge}
-            </span>
-          </motion.div>
 
           <SplitHeadline
             tokens={homeCopy.hero.headlineTokens.map((t) => ({

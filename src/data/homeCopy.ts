@@ -1,6 +1,5 @@
 export const homeCopy = {
   hero: {
-    badge: "5 Years Legacy • Vengara, Malappuram",
     headlineTokens: [
       { text: "Elite" },
       { text: "Manpower" },
